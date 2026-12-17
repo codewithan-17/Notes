@@ -1,0 +1,67 @@
+BINARY SEARCH IN JAVA
+
+1. DEFINITION
+Binary Search finds an element in a sorted array by
+repeatedly dividing the search space into two halves.
+
+2. VARIABLES
+low    -> Starting index
+high   -> Ending index
+mid    -> Middle index
+target -> Element to search
+
+Mid Formula:
+mid = low + (high - low) / 2;
+
+3. ALGORITHM
+1. Initialize low = 0, high = arr.length - 1.
+2. Calculate mid.
+3. Compare arr[mid] with target.
+4. If equal -> Element found.
+5. If smaller -> Search right half.
+6. If greater -> Search left half.
+7. Repeat until found or low > high.
+
+4. JAVA CODE
+
+int arr[] = {10, 20, 30, 40, 50, 60, 70};
+int target = 50;
+
+int low = 0;
+int high = arr.length - 1;
+
+while (low <= high) {
+
+    int mid = low + (high - low) / 2;
+
+    if (arr[mid] == target) {
+        System.out.println(mid);
+        break;
+    }
+    else if (arr[mid] < target) {
+        low = mid + 1;
+    }
+    else {
+        high = mid - 1;
+    }
+}
+
+5. CONDITIONS
+arr[mid] == target -> Found
+arr[mid] < target  -> Right half
+arr[mid] > target  -> Left half
+
+6. COMPLEXITY
+Best Case  : O(1)
+Average    : O(log n)
+Worst Case : O(log n)
+Space      : O(1)
+
+7. IMPORTANT POINTS
+- Works only on sorted arrays.
+- Uses Divide and Conquer.
+- Reduces search space by half.
+- Faster than Linear Search for large arrays.
+
+KEY CONCEPT:
+Binary Search = Sorted Array + Divide into Two Halves.
